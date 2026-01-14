@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lysias Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar" class="hidden">
+        <div class="logo">LYSIAS BANDA PHARMACY</div>
+        <div class="user-info">
+            <span id="nav-username"></span> (<span id="nav-role"></span>)
+        </div>
+        <div class="nav-links">
+            <button onclick="logout()">Log Out</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="message-box" class="hidden"></div>
+
+        <section id="auth-section">
+            <div class="auth-container">
+                <h1>Welcome</h1>
+                
+                <div id="login-form">
+                    <h2>Login</h2>
+                    <input type="text" id="login-user" placeholder="Username">
+                    <input type="password" id="login-pass" placeholder="Password">
+                    <button onclick="handleLogin()">Login</button>
+                    <p>New here? <a href="#" onclick="toggleAuth('signup')">Sign Up as Client</a></p>
+                </div>
+
+                <div id="signup-form" class="hidden">
+                    <h2>Client Sign Up</h2>
+                    <input type="text" id="signup-user" placeholder="Username">
+                    <input type="password" id="signup-pass" placeholder="Password">
+                    <input type="text" id="signup-contact" placeholder="Phone or Email">
+                    <button onclick="handleSignUp()">Sign Up</button>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="manager-dashboard" class="hidden dashboard">
+            <h2>Management Dashboard</h2>
+            <div class="grid-menu">
+                <button onclick="showView('view-inventory')">Manage Inventory</button>
+                <button onclick="showView('view-sales')">Sales Log & Reports</button>
+                <button onclick="showView('view-add-staff')">Add Staff</button>
+                <button onclick="showView('view-pending-clients')">Approve Clients</button>
+                <button onclick="showView('view-pending-orders')">Approve Orders</button>
+                <button onclick="showView('view-users')">Manage Users (Delete)</button>
+            </div>
+        </section>
+
+        <section id="staff-dashboard" class="hidden dashboard">
+            <h2>Staff Dashboard</h2>
+            <div class="grid-menu">
+                <button onclick="showView('view-inventory')">View Inventory</button>
+                <button onclick="showView('view-sales')">Sales Log</button>
+                <button onclick="showView('view-pending-clients')">Approve Clients</button>
+                <button onclick="showView('view-pending-orders')">Approve Orders</button>
+            </div>
+        </section>
+
+        <section id="client-dashboard" class="hidden dashboard">
+            <div class="client-header">
+                <h2>Client Home</h2>
+                <button class="cart-btn" onclick="showView('view-cart')">View Cart (<span id="cart-count">0</span>)</button>
+            </div>
+            <div class="grid-menu">
+                <button onclick="showView('view-shop')">Buy Medicine</button>
+                <button onclick="showView('view-inventory-readonly')">View Medicine List</button>
+                <button class="danger-btn" onclick="deleteOwnAccount()">Delete My Account</button>
+            </div>
+        </section>
+
+        <div id="view-inventory" class="hidden view-panel">
+            <h3>Pharmacy Inventory</h3>
+            <div id="add-med-form" class="hidden">
+                <h4>Add New Medicine</h4>
+                <input type="text" id="new-med-id" placeholder="Product ID">
+                <input type="text" id="new-med-name" placeholder="Drug Name">
+                <input type="text" id="new-med-cat" placeholder="Category">
+                <input type="number" id="new-med-price" placeholder="Price">
+                <input type="number" id="new-med-stock" placeholder="Stock">
+                <button onclick="addMedicine()">Add to Database</button>
+            </div>
+            <table id="inventory-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-shop" class="hidden view-panel">
+            <h3>Buy Medicine</h3>
+            <p>Select items to add to your cart.</p>
+            <table id="shop-table">
+                <thead>
+                    <tr><th>Name</th><th>Price</th><th>Action</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-cart" class="hidden view-panel">
+            <h3>Your Cart</h3>
+            <ul id="cart-list"></ul>
+            <div class="cart-summary">Total: Zmk <span id="cart-total">0.00</span></div>
+            <div id="checkout-section">
+                <label>Payment Method:</label>
+                <select id="payment-method">
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="VISA">VISA Card</option>
+                    <option value="Cash">Cash</option>
+                </select>
+                <button onclick="processCheckout()">Checkout</button>
+            </div>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-sales" class="hidden view-panel">
+            <h3>Sales Log & Reports</h3>
+            <div class="report-box">
+                <p>Total Revenue: Zmk <span id="report-revenue">0.00</span></p>
+                <p>Total Transactions: <span id="report-count">0</span></p>
+            </div>
+            <table id="sales-table">
+                <thead>
+                    <tr><th>ID</th><th>Client</th><th>Drug</th><th>Amount</th><th>Status</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-pending-clients" class="hidden view-panel">
+            <h3>Pending Client Approvals</h3>
+            <ul id="pending-clients-list"></ul>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-pending-orders" class="hidden view-panel">
+            <h3>Pending Orders</h3>
+            <ul id="pending-orders-list"></ul>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="view-add-staff" class="hidden view-panel">
+            <h3>Add Staff Member</h3>
+            <input type="text" id="staff-user" placeholder="Username">
+            <input type="password" id="staff-pass" placeholder="Password">
+            <button onclick="handleAddStaff()">Create Account</button>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+         <div id="view-users" class="hidden view-panel">
+            <h3>Manage Users</h3>
+            <table id="users-table">
+                <thead>
+                    <tr><th>Username</th><th>Role</th><th>Action</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="goBack()">Back</button>
+        </div>
+        
+        <div id="view-inventory-readonly" class="hidden view-panel">
+            <h3>Available Medicine List</h3>
+            <table id="readonly-inventory-table">
+                <thead>
+                    <tr><th>Name</th><th>Category</th><th>Price</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

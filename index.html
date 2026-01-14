@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy</title>
+     <style>
+        /* CSS: Styling the Page */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevents scrollbars if images are slightly off */
+        }
+
+        /* The container for the images */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100vh; /* 100% of the viewport height */
+        }
+
+        /* The images themselves */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures images cover the screen without stretching */
+            opacity: 0; /* Hidden by default */
+            transition: opacity 1s ease-in-out; /* Smooth fade effect */
+            z-index: -1;
+        }
+
+        /* Class to make the image visible */
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Overlay text styling */
+        .content-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: #ff5733;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c73e1d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slideshow-container">
+        <img src="images/Odl1.jpg" alt="at zutgate"class="slide active">
+    		
+        <img src="images/Odl2.jpg"alt="on Zut" class="slide">
+    		
+        <img src="images/g.heif" alt="Shoprite" class="slide">
+    		
+    		<img src="images/kh.jpg" alt="Shoprite" class="slide">
+    		
+<img src="images/home.jpg" alt="smilling" class="slide">
+    		
+        <div class="content-overlay">
+            <h1>Welcome to Lysias`s Pharmacy</h1>
+            <p>We value Your health </p>
+            <a href="manager.html" class="btn">Sing up or Log in</a>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // Change image every 5000ms (5 seconds)
+
+        function nextSlide() {
+            // 1. Remove the 'active' class from the current image
+            slides[currentSlide].classList.remove('active');
+
+            // 2. Calculate the next slide index (loops back to 0 at the end)
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            // 3. Add the 'active' class to the new image
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Run the nextSlide function automatically
+        setInterval(nextSlide, slideInterval);
+    </script>
+
+</body>
+</html>
+
